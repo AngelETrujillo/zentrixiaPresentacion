@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zentrixia | Angel Trujillo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --zentrixia-black: #0B0F1A;
+            --zentrixia-blue: #2563EB;
+            --zentrixia-violet: #7C3AED;
+            --zentrixia-gray-dark: #1F2937;
+            --zentrixia-gray-light: #9CA3AF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05070a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .font-brand { font-family: 'Montserrat', sans-serif; }
+
+        /* Contenedor principal con perspectiva fija */
+        .card-container {
+            perspective: 1500px;
+            width: 550px;
+            height: 310px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .card-container.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Ambas caras deben tener exactamente las mismas propiedades de base */
+        .card-front, .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            background-color: var(--zentrixia-black);
+        }
+
+        /* LADO A: FRONTAL */
+        .card-front {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        .node-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.12;
+            pointer-events: none;
+            background-image: radial-gradient(circle at 2px 2px, var(--zentrixia-blue) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* LADO B: TRASERO */
+        .card-back {
+            transform: rotateY(180deg);
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .accent-line {
+            height: 4px;
+            width: 40px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--zentrixia-blue), var(--zentrixia-violet));
+        }
+
+        .qr-wrapper {
+            background: white;
+            padding: 6px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+            flex-shrink: 0;
+        }
+
+        .info-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--zentrixia-gray-light);
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+
+        .social-icon {
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            color: #4b5563;
+        }
+
+        .social-icon:hover {
+            color: var(--zentrixia-blue);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+            
+            <!-- CARA FRONTAL -->
+            <div class="card-front">
+                <div class="node-bg"></div>
+                
+                <div class="w-28 h-28 mb-4 relative z-10">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25 75L75 25" stroke="url(#main_grad)" stroke-width="8" stroke-linecap="round" />
+                        <circle cx="25" cy="75" r="3.5" fill="#2563EB" />
+                        <circle cx="75" cy="25" r="3.5" fill="#7C3AED" />
+                        <path d="M25 25H55" stroke="#2563EB" stroke-width="8" stroke-linecap="round" />
+                        <path d="M45 75H75" stroke="#7C3AED" stroke-width="8" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="main_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#2563EB" />
+                                <stop offset="100%" style="stop-color:#7C3AED" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="text-center relative z-10">
+                    <h2 class="text-4xl font-brand font-bold tracking-tight text-white mb-1">Zentrixia</h2>
+                    <p class="text-blue-400 uppercase tracking-[0.4em] text-[10px] font-medium opacity-80">Inteligencia Aplicada</p>
+                </div>
+            </div>
+
+            <!-- CARA TRASERA -->
+            <div class="card-back">
+                <!-- Header del reverso -->
+                <div class="flex justify-between items-start w-full">
+                    <div>
+                        <div class="accent-line mb-4"></div>
+                        <h3 class="text-2xl font-brand font-bold text-white tracking-tight leading-none">Angel Trujillo</h3>
+                        <p class="text-blue-400 text-[10px] font-bold uppercase tracking-widest mt-2">Founder & Lead Architect</p>
+                    </div>
+                    <div class="qr-wrapper">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=https://wa.me/528130543182" alt="QR" class="w-[60px] h-[60px]">
+                    </div>
+                </div>
+
+                <!-- Cuerpo del reverso -->
+                <div class="grid grid-cols-2 gap-4 items-end">
+                    <div class="space-y-4">
+                        <div>
+                            <p class="info-label">WhatsApp</p>
+                            <p class="text-[13px] text-white font-medium flex items-center">
+                                <i class="fab fa-whatsapp mr-2 text-blue-500"></i> 81 3054 3182
+                            </p>
+                        </div>
+                        <div>
+                            <p class="info-label">Web</p>
+                            <p class="text-[10px] text-white font-medium flex items-center">
+                                <i class="fas fa-globe mr-2 text-blue-400"></i> angeletrujillo.github.io/zentrixia/
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-end">
+                        <p class="info-label mb-3">Redes Sociales</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer del reverso -->
+                <div class="pt-4 border-t border-white/5 flex justify-between items-center w-full">
+                    <span class="text-[8px] text-slate-500 uppercase font-bold tracking-widest">Control Total. Inteligencia Real.</span>
+                    <div class="w-5 h-5 opacity-20">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <path d="M25 75L75 25M25 25H55M45 75H75" stroke="white" stroke-width="12" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
+
