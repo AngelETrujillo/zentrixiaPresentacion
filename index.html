@@ -132,6 +132,11 @@
 </head>
 <body>
 
+    <div class="mb-8 flex items-center space-x-3">
+        <div class="h-2 w-2 rounded-full bg-blue-500 animate-pulse"></div>
+        <span class="text-[10px] font-brand font-bold tracking-[0.3em] text-blue-400 uppercase">Zentrixia Official Identity</span>
+    </div>
+
     <div class="card-container" id="card" onclick="this.classList.toggle('flipped')">
         <div class="card-inner">
             
@@ -139,13 +144,21 @@
             <div class="card-front">
                 <div class="node-bg"></div>
                 
-                <div class="w-28 h-28 mb-4 relative z-10">
+                <div class="w-32 h-32 mb-4 relative z-10">
                     <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Círculo Tenue (Halo) -->
+                        <path d="M30 30C30 30 70 30 70 50C70 70 30 70 30 50C30 30 70 30 70 30" 
+                              stroke="url(#main_grad)" stroke-width="3" stroke-linecap="round" opacity="0.15" />
+                        
+                        <!-- Isotipo Principal -->
                         <path d="M25 75L75 25" stroke="url(#main_grad)" stroke-width="8" stroke-linecap="round" />
                         <circle cx="25" cy="75" r="3.5" fill="#2563EB" />
                         <circle cx="75" cy="25" r="3.5" fill="#7C3AED" />
+                        
+                        <!-- Barras de Control -->
                         <path d="M25 25H55" stroke="#2563EB" stroke-width="8" stroke-linecap="round" />
                         <path d="M45 75H75" stroke="#7C3AED" stroke-width="8" stroke-linecap="round" />
+                        
                         <defs>
                             <linearGradient id="main_grad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" style="stop-color:#2563EB" />
@@ -163,7 +176,6 @@
 
             <!-- CARA TRASERA -->
             <div class="card-back">
-                <!-- Header del reverso -->
                 <div class="flex justify-between items-start w-full">
                     <div>
                         <div class="accent-line mb-4"></div>
@@ -171,17 +183,16 @@
                         <p class="text-blue-400 text-[10px] font-bold uppercase tracking-widest mt-2">Founder & Lead Architect</p>
                     </div>
                     <div class="qr-wrapper">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=https://wa.me/528130543182" alt="QR" class="w-[60px] h-[60px]">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=https://wa.me/528140754187" alt="QR" class="w-[60px] h-[60px]">
                     </div>
                 </div>
 
-                <!-- Cuerpo del reverso -->
                 <div class="grid grid-cols-2 gap-4 items-end">
                     <div class="space-y-4">
                         <div>
                             <p class="info-label">WhatsApp</p>
                             <p class="text-[13px] text-white font-medium flex items-center">
-                                <i class="fab fa-whatsapp mr-2 text-blue-500"></i> 81 3054 3182
+                                <i class="fab fa-whatsapp mr-2 text-blue-500"></i> 81 4075 4187
                             </p>
                         </div>
                         <div>
@@ -195,14 +206,12 @@
                     <div class="flex flex-col items-end">
                         <p class="info-label mb-3">Redes Sociales</p>
                         <div class="flex space-x-4">
-                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Footer del reverso -->
                 <div class="pt-4 border-t border-white/5 flex justify-between items-center w-full">
                     <span class="text-[8px] text-slate-500 uppercase font-bold tracking-widest">Control Total. Inteligencia Real.</span>
                     <div class="w-5 h-5 opacity-20">
@@ -216,6 +225,9 @@
         </div>
     </div>
 
+    <p class="mt-8 text-slate-500 text-[11px] font-medium tracking-wide">
+        Toca para girar • Zentrixia Systems
+    </p>
+
 </body>
 </html>
-
